@@ -1,10 +1,10 @@
-# ----------------------------
-# INTEL MONO OPENTYPE CODE
-# ----------------------------
 
-# ----------------
-# Language Systems
-# ----------------
+
+
+
+
+
+
 
 languagesystem DFLT dflt;
 languagesystem latn dflt;
@@ -14,15 +14,15 @@ languagesystem latn CRT;
 languagesystem latn CAT;
 
 
-# -------
-# Classes
-# -------
 
-# Base Letters
+
+
+
+
 @ltrUC =   [A    B    C    D    E    F    G    H    I    J    K    L    M    N    O    P    Q    R    S    T    U    V    W    X    Y    Z    uni1E9E       AE    OE    Schwa    Eng    Thorn    Eth    Dcroat    Hbar    Tbar    Lslash    Oslash    Aring    Ohorn    Uhorn    I];
 @ltrLC =   [a    b    c    d    e    f    g    h    i    j    k    l    m    n    o    p    q    r    s    t    u    v    w    x    y    z    germandbls    ae    oe    schwa    eng    thorn    eth    dcroat    hbar    tbar    lslash    oslash    aring    ohorn    uhorn    dotlessi];
 
-# Figures
+
 @fig =    [zero     one     two     three     four     five     six     seven     eight     nine];
 @figSup = [zero.sup one.sup two.sup three.sup four.sup five.sup six.sup seven.sup eight.sup nine.sup];
 @figInf = [zero.inf one.inf two.inf three.inf four.inf five.inf six.inf seven.inf eight.inf nine.inf];
@@ -30,9 +30,9 @@ languagesystem latn CAT;
 @figDen = [zero.den one.den two.den three.den four.den five.den six.den seven.den eight.den nine.den];
 
 
-# ---------------
-# Localized Forms
-# ---------------
+
+
+
 
 feature locl {
     script latn;
@@ -47,26 +47,26 @@ feature locl {
         language CAT;
             sub l periodcentered' l by middotcat;
             sub L periodcentered' L by middotcat.cap;
-            # try fusing them
+            
             sub L middotcat.cap by L.dot;
             sub L middotcat by L.dot;
             sub l middotcat by l.dot;
 } locl;
 
 
-# ---------------------------------
-# Glyph Composition / Decomposition
-# ---------------------------------
+
+
+
 
 feature ccmp {
     
-    # Decompose unicode lowercase characters whose capital counterparts have no unicode.
+    
     lookup Decomp {
         sub hlinebelow by h macronlowmod;
         sub jcaron by j caron;
     } Decomp;
     
-    # Replace e ogonek with eogonek.
+    
     lookup eogonek {
         sub e ogonekcmb by eogonek;
     } eogonek;
@@ -74,33 +74,33 @@ feature ccmp {
 } ccmp;
 
 
-# ----------
-# Numerators
-# ----------
+
+
+
 
 feature numr {
     sub @fig by @figNum;
 } numr;
 
-# ------------
-# Denominators
-# ------------
+
+
+
 
 feature dnom {
     sub @fig by @figDen;
 } dnom;
 
-# -----------
-# Superscript
-# -----------
+
+
+
 
 feature sups {
     sub @fig by @figSup;
 } sups;
 
-# ---------------------
-# Subscript & Inferiors
-# ---------------------
+
+
+
 
 feature subs {
     sub @fig by @figInf;
@@ -111,14 +111,14 @@ feature sinf {
 } sinf;
 
 
-# --------------
-# Stylistic Sets
-# --------------
+
+
+
 
 feature ss11 {
     featureNames {
-        name "Raised Colon (Figures Only)"; # Windows English
-        name 1 0 0 "Raised Colon (Figures Only)"; # Mac English
+        name "Raised Colon (Figures Only)"; 
+        name 1 0 0 "Raised Colon (Figures Only)"; 
     };
     lookup FigureColonContextual {
         sub @fig colon' @fig by colon.fig;
@@ -127,8 +127,8 @@ feature ss11 {
 
 feature ss12 {
     featureNames {
-        name "Raised Colon (Global)"; # Windows English
-        name 1 0 0 "Raised Colon (Global)"; # Mac English
+        name "Raised Colon (Global)"; 
+        name 1 0 0 "Raised Colon (Global)"; 
     };
     lookup FigureColon {
         sub colon by colon.fig;
@@ -136,19 +136,19 @@ feature ss12 {
 } ss12;
 
 
-# --------------------
-# Stylistic Alternates
-# --------------------
+
+
+
 
 feature salt {
-    lookup FigureColon; # SS12
+    lookup FigureColon; 
 } salt;
 
 
 
-# --------------
-# All Alternates
-# --------------
+
+
+
 
 feature aalt {
     sub germandbls from [germandbls uni1E9E];
